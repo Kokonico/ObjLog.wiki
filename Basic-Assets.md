@@ -1,5 +1,5 @@
 # Basic Assets
-> last updated for 1.1.0
+> last updated for 1.1.1
 
 ObjLog has some basic components you will need to learn to use it, this page covers those basic components and how to use them.
 
