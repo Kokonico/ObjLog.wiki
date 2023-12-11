@@ -94,4 +94,64 @@ this is a parameter usually used for debugging, but it decides if the message yo
 
 #### ```set_output_file(self, file: str | None, preserve_old_messages: bool = False) -> None```
 
-(if you see this, tell @kokonico to "finish the god damn docs"
+The ```set_output_file()``` method allows you to set a log file, and optionally load previously logged messages into it with the ```preserve_old_messages``` parameter. This will only load messages saved 
+
+#### ```dump_messages(self, file: str, elementfilter: list | None = None, wipe_messages_from_memory: bool = False) -> None```
+
+the ```dump_messages()``` method allows you to export all saved messages to a log file without setting the log_file attribute of the LogNode. If you would like to wipe all messages that will be saved into the log from memory, just set ```mine_messages_from_memory`` to True.
+
+#### ```filter(self, typefilter: list, filter_logfiles: bool = False) -> None```
+
+the ```filter()``` method for LogNodes (not to be confused with the python built-in [```filter()```](https://docs.python.org/3/library/functions.html#filter)) function allows you to filter the messages in memory.
+
+example:
+
+```python
+from objlog import LogNode
+from objlog.LogMessages import Debug, Info
+
+log = LogNode(name="logger")
+
+log.log(Debug("Hello debugging world!"))
+log.log(Info("Hello Informational world!"))
+
+log.filter([Info]) # delete all log messages that are not Info messages
+
+log.filter([Info], filter_logfiles=True)  # also remove messages from log files (if any)
+```
+
+#### ```dump_messages_to_console(self, elementfilter: list | None = None) -> None```
+
+the ```dump_messages_to_console()``` method is the exact same as the ```dump_messages()``` method, but it will dump the messages to the console, printing them.
+
+#### ```wipe_messages(self, wipe_logfiles: bool = False) -> None```
+
+wipes the messages stored in a LogNode from memory and optionally from log files.
+
+#### ```clear_log(self) -> None```
+
+clears the log file specified by a LogNode.
+
+#### ```set_max_messages_in_memory(self, max_messages: int) -> None```
+
+can be used to change the max_messages_in_memory that was specified when creating the LogNode.
+
+#### ```set_max_messages_in_log(self, max_file_size: int) -> None```
+
+exact same as ```set_max_messages_in_memory()```, but for log sizes.
+
+#### ```get(self, element_filter: list | None) -> list```
+
+gets all the LogMessages saved in memory, and returns them as a list with an optional message filter.
+
+### dunder methods
+
+#### __repr__()
+
+returns the following string:
+
+```LogNode (name) at output (log file)```
+
+#### __len__()
+
+returns how many messages are currently stored in memory.
