@@ -1,6 +1,6 @@
 # ObjLog!
 > Because everything should be Object Oriented. <br>
-> last updated for 1.1.0
+> last updated for 1.1.1
 
 ## WARNING
 the docs are under ***Heavy construction*** right now, so things may not work!
