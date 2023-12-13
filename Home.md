@@ -13,6 +13,6 @@ We believe that OOP is the future, and (almost) everything should be Object Orie
 
 Helpful links:
 
-* [LogNodes](Basic-Assets#lognodes)
-* [LogMessages](Main#LogMessages)
+* [LogNodes](LogNodes)
+* [LogMessages](LogMessages)
 * [Examples](Examples)
