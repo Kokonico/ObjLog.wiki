@@ -1,6 +1,7 @@
 # LogMessage
 > 1.1.2
-A ```LogMessage``` object is a message to be logged into a [LogNode](LogNodes), it is extremely customizable and powerful.
+
+A ```LogMessage``` object is a message to be logged into a LogNode, it is extremely customizable and powerful.
 It should not be used directly, as it is designed to be a parent class for classes.
 
 ## Usage
