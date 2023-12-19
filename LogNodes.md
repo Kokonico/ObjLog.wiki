@@ -1,5 +1,5 @@
 # LogNodes
-> 1.1.2
+> 1.2.0
 
 LogNodes are the core of ObjLog, they are how you log data in your projects.
 
@@ -68,6 +68,11 @@ the ```max_log_messages``` attribute specifies how many messages can be stored i
 > log_when_closed: bool = True
 
 the ```log_when_closed``` attribute specifies if a message stating ```LogNode closed.``` should be logged when you ```del``` the LogNode.
+
+### ```wipe_log_file_on_init```
+> wipe_log_file_on_init: bool = False
+
+wipes the log file (if there is one) on LogNode creation.
 
 ## Methods
 
@@ -162,6 +167,11 @@ exact same as ```set_max_messages_in_memory()```, but for log sizes.
 
 gets all the LogMessages saved in memory, and returns them as a list with an optional message filter.
 
+### ```squash()```
+> squash(message: LogMessage) -> None
+
+deletes all messages currently within the LogNode, and replaces them with a single message.
+
 ## dunder methods
 
 ### ```__repr__()```
@@ -173,3 +183,7 @@ returns the following string:
 ### ```__len__()```
 
 returns how many messages are currently stored in memory.
+
+### ```__contains__()```
+
+check if a log node contains a specific log message. (by uuid)
