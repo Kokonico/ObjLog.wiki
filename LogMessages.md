@@ -1,5 +1,5 @@
 # LogMessage
-> 1.1.2
+> 1.2.0
 
 A ```LogMessage``` object is a message to be logged into a LogNode, it is extremely customizable and powerful.
 It should not be used directly, as it is designed to be a parent class for classes.
@@ -67,6 +67,12 @@ class custom(LogMessage):
    level = "CUSTOM"  # set to what you want to appear in the log
 ```
 
+## variables
+
+## ```unix```
+the unix timestamp when the message was logged.
+> replaces ```unix_timestamp```
+
 ## Parameters
 
 ### ```message```
@@ -93,4 +99,8 @@ returns the following f string:
 
 ### ```__eq__()```
 
-checks the UUID's of 2 messages. only works with other ```LogMessage```s or their child classes.
+checks the UUID's of 2 messages, and returns ```True``` if they are the same. only works with other ```LogMessage```s or their child classes.
+
+### ```__ne__()```
+
+checks the uuid's of 2 messages, and returns ```True``` if they are not the same. only works with other ```LogMessage```s or their child classes.
