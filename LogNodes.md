@@ -76,7 +76,7 @@ wipes the log file (if there is one) on LogNode creation.
 
 ## Methods
 
-### ```log()``
+### ```log()```
 > log(message, override_log_file: str | None = None, force_print: tuple[bool, bool] = (False, False), preserve_message_in_memory: bool = True) -> None
 
 the ```log()``` method allows you to log a ```LogMessage``` to the LogNode.
