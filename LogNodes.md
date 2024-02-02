@@ -1,5 +1,5 @@
 # LogNodes
-> 1.2.0
+> 1.2.x
 
 LogNodes are the core of ObjLog, they are how you log data in your projects.
 
